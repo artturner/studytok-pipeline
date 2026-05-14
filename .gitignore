@@ -1,0 +1,64 @@
+# Environment and secrets
+config/secrets.env
+.env
+
+# Data directories
+data/
+*.json
+*.jsonl
+
+# Keep package manifests
+!package.json
+!package-lock.json
+
+# Cache
+*.cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+venv/
+env/
+ENV/
+
+# Node
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Anki output
+*.apkg
+
+# Large binary files
+*.zip
+*.pdf
+*.txt
+
+# Transcript directories
+Course Precalculus 3 Trigonometry_Transcripts/
+Course Ultimate AWS Certified Generative AI Developer Professional_Transcripts/
+
+# Checkpoints
+.checkpoint*.json
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/

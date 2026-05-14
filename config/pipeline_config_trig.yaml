@@ -1,0 +1,177 @@
+# StudyTok Pipeline Configuration — Precalculus 3: Trigonometry
+
+# Pipeline-wide settings
+pipeline:
+  batch_size: 50
+  max_workers: 4
+  enable_cache: true
+  cache_dir: "data/cache"
+  checkpoint_file: ".checkpoint_trig.json"
+
+# Stage 1: Ingest + Structure
+stage1:
+  input_dir: "Course Precalculus 3 Trigonometry_Transcripts"
+  output_file: "data/trig_stage1_output/lesson_chunks.json"
+
+  # Chunking parameters
+  min_chunk_words: 30
+  max_chunk_words: 1000
+  heading_levels: [2, 3]  # Split on ## and ###
+
+  # Fallback behavior if no headings found
+  fallback_to_file_level: true
+
+# Stage 2: Clean + Normalize
+stage2:
+  input_file: "data/trig_stage1_output/lesson_chunks.json"
+  output_file: "data/trig_stage2_output/concept_chunks.json"
+
+  # Content filtering
+  min_chunk_words: 50
+  min_information_density: 0.01  # Very low threshold for conversational transcripts
+
+  # Skip patterns (case-insensitive)
+  skip_patterns:
+    - "course overview"
+    - "get the course materials"
+    - "bonus lecture"
+    - "congratulations"
+    - "\\[no transcript available\\]"
+    - "welcome to the course"
+    - "in this video i will tell you"
+
+  # Filler words to remove
+  filler_words:
+    - "uh"
+    - "um"
+    - "you know"
+    - "kind of"
+    - "sort of"
+
+  # Trigonometry/math technical terms for density calculation
+  technical_terms:
+    - "sine"
+    - "cosine"
+    - "tangent"
+    - "cotangent"
+    - "secant"
+    - "cosecant"
+    - "angle"
+    - "radian"
+    - "degree"
+    - "triangle"
+    - "unit circle"
+    - "hypotenuse"
+    - "adjacent"
+    - "opposite"
+    - "pythagorean"
+    - "identity"
+    - "inverse"
+    - "arcsin"
+    - "arccos"
+    - "arctan"
+    - "amplitude"
+    - "period"
+    - "frequency"
+    - "phase"
+    - "graph"
+    - "function"
+    - "asymptote"
+    - "domain"
+    - "range"
+    - "limit"
+    - "derivative"
+    - "integral"
+    - "vector"
+    - "complex number"
+    - "polar"
+    - "law of sines"
+    - "law of cosines"
+    - "double angle"
+    - "half angle"
+    - "sum formula"
+    - "product formula"
+    - "circular function"
+    - "trigonometric equation"
+    - "right triangle"
+    - "obtuse"
+    - "acute"
+
+# Stage 3: Question Generation
+stage3:
+  input_file: "data/trig_stage2_output/concept_chunks.json"
+  output_file: "data/trig_stage3_output/question_bank.jsonl"
+
+  # Claude API settings
+  claude:
+    model: "claude-sonnet-4-6"
+    max_tokens: 4096
+    temperature: 0.7
+
+    # Rate limiting (adjust based on your tier)
+    rate_limit_rpm: 50  # Requests per minute
+    rate_limit_tpm: 40000  # Tokens per minute
+
+  # Question generation parameters
+  generation:
+    mc_questions_per_chunk: 3
+    cloze_questions_per_chunk: 0  # Disabled
+    min_chunk_words: 100
+
+    # Target difficulty distribution
+    difficulty_distribution:
+      easy: 0.3
+      medium: 0.5
+      hard: 0.2
+
+  # Prompt template paths
+  prompts:
+    multiple_choice: "config/prompts/multiple_choice_trig.txt"
+    fill_in_blank: "config/prompts/fill_in_blank.txt"
+
+  # Validation criteria
+  validation:
+    min_question_words: 5
+    min_explanation_words: 10
+    max_option_length_ratio: 5.0
+
+# Stage 4: Export
+stage4:
+  input_file: "data/trig_stage3_output/question_bank.jsonl"
+  output_dir: "data/trig_stage4_output"
+
+  # Anki export settings
+  anki:
+    enabled: true
+    deck_name: "Precalculus 3: Trigonometry"
+    model_id: 1607392319
+    include_explanations: true
+
+    # Card styling
+    styling:
+      font_family: "Arial"
+      font_size: "20px"
+      question_color: "#000000"
+      answer_color: "#2e7d32"
+      background_color: "#ffffff"
+
+  # Mobile JSON export settings
+  mobile:
+    enabled: true
+    format_version: "1.0"
+    include_metadata: true
+    group_by: "section"
+    output_file: "questions_mobile.json"
+
+  # JSONL export (one question per line)
+  jsonl:
+    enabled: true
+    output_file: "questions_all.jsonl"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}"
+  output: "logs/pipeline_trig.log"
+  rotation: "100 MB"
+  console_output: true

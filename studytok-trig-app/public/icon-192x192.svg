@@ -1,0 +1,17 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#0369a1;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect width="192" height="192" fill="url(#grad)" rx="44.160000000000004"/>
+      <g transform="translate(38.400000000000006, 44.160000000000004)">
+        <rect x="15.36" y="15.36" width="105.60000000000001" height="74.88" rx="7.68" fill="#ffffff" opacity="0.3"/>
+        <rect x="7.68" y="7.68" width="105.60000000000001" height="74.88" rx="7.68" fill="#ffffff" opacity="0.5"/>
+        <rect x="0" y="0" width="105.60000000000001" height="74.88" rx="7.68" fill="#ffffff"/>
+        <text x="52.800000000000004" y="52.800000000000004" font-family="Arial, sans-serif" font-size="44.160000000000004" font-weight="bold" fill="#0ea5e9" text-anchor="middle">?</text>
+      </g>
+    </svg>
+  
